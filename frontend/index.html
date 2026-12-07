@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>POD Business AI</title>
+  <meta name="description" content="AI-powered print-on-demand business operating system." />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M9 22V10h5a4 4 0 0 1 0 8h-2v4H9zm3-7h2a1 1 0 0 0 0-2h-2z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span></div>
+
+  <!-- Login -->
+  <div id="login" class="login hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form id="login-form" class="login-card reveal">
+      <div class="brand-mark lg">P</div>
+      <h1 id="login-title">POD Business AI</h1>
+      <p class="muted">Sign in as the business owner to continue.</p>
+      <label class="field">
+        <span>Owner password</span>
+        <input id="login-password" type="password" autocomplete="current-password" required />
+      </label>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button class="btn primary block" type="submit"><span>Sign in</span></button>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#/overview" aria-label="POD Business AI home">
+        <div class="brand-mark">P</div>
+        <div class="brand-text">
+          <strong>POD Business AI</strong>
+          <small>Print-on-demand operations</small>
+        </div>
+      </a>
+
+      <nav id="tabs" class="tabs" aria-label="Modules"></nav>
+
+      <div class="top-actions">
+        <span id="status-pill" class="status-pill" title="System status">
+          <i></i><span>Connecting…</span>
+        </span>
+        <button id="approvals-bell" class="icon-btn" aria-label="Approvals">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="bell-badge" class="badge hidden">0</span>
+        </button>
+        <div class="user-chip">
+          <div class="avatar" id="user-avatar">O</div>
+          <div class="user-meta">
+            <strong id="user-name">Owner</strong>
+            <small id="user-role">Admin</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
